@@ -23,12 +23,22 @@
   .note { color:var(--sub); font-size:16px; }
   .mail { font-size:20px; word-break:break-all; }
   footer { text-align:center; color:var(--sub); font-size:15px; padding:8px 16px 32px; }
+.back { margin:0 0 6px; } .back a { color:#fff; text-decoration:none; font-size:16px; display:inline-block; padding:4px 12px 4px 8px; border:1px solid rgba(255,255,255,.6); border-radius:999px; }
+nav ul { list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+nav a { display:block; color:#fff; text-decoration:none; font-size:16px; padding:6px 12px; border:1px solid rgba(255,255,255,.6); border-radius:999px; }
 </style>
 </head>
 <body>
 <header>
   <div class="inner">
+    <p class="back"><a href="index.html" onclick="if(history.length&gt;1){history.back();return false;}">‹ Back</a></p>
     <p class="site">Golf Pocket Coach</p>
+    <nav aria-label="Pages">
+    <ul>
+      <li><a href="index.html">日本語のページ（Japanese）</a></li>
+      <li><a href="privacy.html">プライバシーポリシー（Japanese）</a></li>
+    </ul>
+    </nav>
   </div>
 </header>
 <main>
@@ -43,11 +53,12 @@
 </section>
 
 <section>
-  <h2>What the AI coach receives</h2>
+  <h2 id="ai">What the AI coach receives</h2>
   <p>Only when you ask the AI coach for a report, the app sends numbers and ratings, such as your scores, putts and greens in regulation. They go through the operator's relay server to Google Gemini, which writes the report.</p>
   <p>Names you typed yourself for a nine (such as "East") or for a club may be included.</p>
   <p><strong>The app does not send</strong> your name, golf course names, your location, photos, videos, your face or your voice.</p>
   <p>Google Gemini is used under a paid plan in which the data sent is not used to train the AI. Google and Cloudflare may keep data for a limited time under their own terms, for example to detect misuse.</p>
+  <p>From version 1.5.0, the first time you ask the AI coach after updating, the app shows what it will send. It sends only if you agree. You can read the same text at any time in Settings > What is sent to the AI coach, and you can withdraw your consent there (the app then stops sending, and any request waiting for a connection is cancelled; data already sent cannot be recalled).</p>
 </section>
 
 <section>
@@ -59,7 +70,7 @@
   <h2>What the relay server keeps</h2>
   <p>To prevent overuse and misuse, the relay server keeps:</p>
   <ul>
-    <li>a one-way summary of a random number that the app makes (not linked to your name, phone number or device serial number)</li>
+    <li>on Android, a one-way summary of a random number that the app makes (not linked to your name, phone number or device serial number)</li>
     <li>how many times the AI coach was used</li>
     <li>on iPhone, a one-way summary of the app's key ID and a public key used to check the app (not secret)</li>
   </ul>
@@ -69,7 +80,7 @@
 
 <section>
   <h2>Checking that the app is genuine</h2>
-  <p>To make sure requests come from the genuine app, the app uses Apple's App Attest on iPhone and Google's Play Integrity on Android. Your records, photos, videos, face and voice are not sent for this check. On Android, Google also checks that the app was installed from Google Play with the Google account on the phone. On Android, Google receives app and device check information and a one-way summary of each request, not the request itself.</p>
+  <p>To make sure requests come from the genuine app, the app uses Apple's App Attest on iPhone and Google's Play Integrity on Android. Your records, photos, videos, face and voice are not sent for this check. On Android, Google also checks that the app was installed from Google Play with the Google account on the phone. On Android, Google receives app and device check information and a one-way summary of each request, not the request itself. From version 1.5.0, if the app cannot make the check token, it also sends the reason (one of six fixed words) and the app version. These do not identify you or your phone.</p>
 </section>
 
 <section>
@@ -85,7 +96,7 @@
 <section>
   <h2>Contact</h2>
   <p>Questions and feedback are welcome:</p>
-  <p class="mail"><a href="mailto:akira11012000@gmail.com">akira11012000@gmail.com</a></p>
+  <p class="mail"><a href="mailto:golfpocketcoach@gmail.com">golfpocketcoach@gmail.com</a></p>
   <p>Full details (in Japanese):</p>
   <ul>
     <li><a href="privacy.html">Privacy Policy (in Japanese)</a></li>

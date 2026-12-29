@@ -5,19 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ゴルフポケットコーチ</title>
 <style>
-  body { margin:0; background:#F5F1E6; color:#1F2A24; font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif; font-size:18px; line-height:1.8; }
-  header { background:#0E5C3F; color:#fff; padding:24px 16px; }
-  header h1 { margin:0; font-size:26px; }
+  :root { --green:#0E5C3F; --ink:#1F2A24; --sub:#55625A; --line:#D9D3C2; --bg:#F5F1E6; --card:#FFFFFF; --pale:#EEF3EF; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif; font-size:18px; line-height:1.8; }
+  header { background:var(--green); color:#fff; padding:20px 16px 14px; }
+  header .inner { max-width:760px; margin:0 auto; }
+  header .site { margin:0; font-size:26px; line-height:1.4; font-weight:bold; }
+  header .site a { color:#fff; text-decoration:none; }
+  nav ul { list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  nav a { display:block; color:#fff; text-decoration:none; font-size:16px; padding:6px 12px; border:1px solid rgba(255,255,255,.6); border-radius:999px; }
+  nav a[aria-current="page"] { background:#fff; color:var(--green); font-weight:bold; }
   main { max-width:760px; margin:0 auto; padding:16px; }
-  a { color:#0E5C3F; font-size:20px; }
+  h1 { font-size:24px; color:var(--green); margin:12px 0 4px; line-height:1.5; }
+  section { background:var(--card); border-radius:16px; padding:16px 18px; margin:16px 0; }
+  h2 { font-size:21px; color:var(--green); margin:0 0 8px; line-height:1.5; }
+  h3 { font-size:19px; margin:16px 0 4px; line-height:1.5; }
+  p, li { margin:6px 0; }
+  ul, ol { padding-left:1.4em; margin:6px 0; }
+  a { color:var(--green); }
+  strong { color:#7A2E12; }
+  .lead { font-size:20px; }
+  .note { color:var(--sub); font-size:16px; }
+  .qa { border-top:1px solid var(--line); padding-top:10px; margin-top:12px; }
+  .qa:first-of-type { border-top:none; margin-top:0; padding-top:0; }
+  .q { font-weight:bold; margin:0; }
+  .q::before { content:"Q. "; color:var(--green); }
+  .a::before { content:"A. "; color:var(--green); font-weight:bold; }
+  .links li { margin:10px 0; }
+  .links a { font-size:20px; }
+  .mail { font-size:20px; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; font-size:16px; margin:8px 0; }
+  th, td { border:1px solid var(--line); padding:8px; vertical-align:top; text-align:left; }
+  thead th { background:var(--pale); }
+  tbody th { background:#FAF8F2; width:28%; }
+  .way { border-left:6px solid var(--green); padding:4px 0 4px 12px; margin:14px 0; }
+  .way h3 { margin-top:0; }
+  .box { background:#FFF4E5; border:2px solid #E2B36B; border-radius:12px; padding:12px 14px; margin:10px 0; }
+  .photo { margin:10px 0; text-align:center; }
+  footer { text-align:center; color:var(--sub); font-size:15px; padding:8px 16px 32px; }
+.back { margin:0 0 6px; } .back a { color:#fff; text-decoration:none; font-size:16px; display:inline-block; padding:4px 12px 4px 8px; border:1px solid rgba(255,255,255,.6); border-radius:999px; }
 </style>
 </head>
 <body>
-<header><h1>ゴルフポケットコーチ</h1></header>
+<header>
+  <div class="inner">
+    <p class="site"><a href="index.html">ゴルフポケットコーチ</a></p>
+    <nav aria-label="ページの一覧">
+    <ul>
+      <li><a href="index.html" aria-current="page">はじめに</a></li>
+      <li><a href="guide.html">かんたんな使い方</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
+      <li><a href="move.html">機種を変えるとき</a></li>
+      <li><a href="privacy.html">プライバシーポリシー</a></li>
+      <li><a href="terms.html">利用規約</a></li>
+      <li><a href="contact.html">問い合わせ</a></li>
+    </ul>
+    </nav>
+  </div>
+</header>
 <main>
-  <p>ホームコースの記録から、あなた専用のアドバイスを届けるゴルフのスコア分析アプリです。</p>
-  <p><a href="privacy.html">プライバシーポリシー</a></p>
-  <p>問い合わせ先：<a href="mailto:akira11012000@gmail.com" style="font-size:18px">akira11012000@gmail.com</a></p>
+
+<h1>ゴルフポケットコーチとは</h1>
+<section>
+  <p class="lead">ホームコースの記録をもとに、AIコーチに頼むと、あなた専用の練習の助言を書いてもらえる、ゴルフのスコア分析アプリです。</p>
+  <p>iPhone と Android で使えます。</p>
+  <div class="photo"><img src="p1_home.jpg" alt="ホームの画面" style="display:block;width:100%;max-width:300px;margin:0 auto;border-radius:12px;border:1px solid #c9d6cc"></div>
+</section>
+
+<section>
+  <h2>できること</h2>
+  <h3>スコアの記録</h3>
+  <p>ホールごとに、スコア（打数）・パット数・ティーショットの向き・OB・バンカー・ペナルティーなどを入れます。同伴者のスコアも一緒に記録できます。</p>
+  <h3>成績の集計</h3>
+  <p>平均スコア・パーオン率・ボギーオン率・パット数・フェアウェイキープ率・OB の数を、ひと目でわかる形で見られます。</p>
+  <h3>目標スコアと練習の順番</h3>
+  <p>目標にする平均スコア（例：目標スコア 89）を決めると、目標との差から、先に取り組むとよい練習の順番を決めます。</p>
+  <h3>AIコーチ</h3>
+  <ul>
+    <li>週間分析：その週のラウンドをふり返り、次の重点と練習をお伝えします。</li>
+    <li>特別分析：半年ごとに成績をまとめ、目標までの道すじをお伝えします。PDF にして保存できます。</li>
+  </ul>
+  <h3>飛距離</h3>
+  <p>スマホの位置情報で、クラブごとの飛距離を記録できます。</p>
+  <h3>シニア用の入力画面・音声入力</h3>
+  <p>大きな文字とボタンで入力できます。「スコア ろく、パット いち」のように、声で入れることもできます。</p>
+</section>
+
+<section>
+  <h2>大切にしていること</h2>
+  <ul>
+    <li>記録は、お使いのスマホの中だけに保存します。運営者が記録を集めることはありません。</li>
+    <li>AIコーチを使うときだけ、成績の数字と判定を送ります（<a href="privacy.html">プライバシーポリシー</a>）。</li>
+    <li>アカウントの登録はいりません。</li>
+    <li>広告は出ません。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>ほかのページ</h2>
+  <ul class="links">
+    <li><a href="guide.html">かんたんな使い方</a></li>
+    <li><a href="move.html">機種を変えるとき</a></li>
+    <li><a href="privacy.html">プライバシーポリシー</a></li>
+  </ul>
+  <p>問い合わせ先：<a class="mail" href="mailto:golfpocketcoach@gmail.com">golfpocketcoach@gmail.com</a></p>
+</section>
+
 </main>
+<footer>運営者：大森 明<br>© 2026 ゴルフポケットコーチ</footer>
 </body>
 </html>

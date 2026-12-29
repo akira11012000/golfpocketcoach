@@ -52,17 +52,23 @@
   .flow .who { font-weight:bold; color:var(--green); }
   .os { border-left:6px solid var(--green); padding:2px 0 2px 12px; margin:16px 0; }
   .os h3 { margin-top:0; }
+.back { margin:0 0 6px; } .back a { color:#fff; text-decoration:none; font-size:16px; display:inline-block; padding:4px 12px 4px 8px; border:1px solid rgba(255,255,255,.6); border-radius:999px; }
 </style>
 </head>
 <body>
 <header>
   <div class="inner">
+    <p class="back"><a href="index.html" onclick="if(history.length&gt;1){history.back();return false;}">‹ もどる</a></p>
     <p class="site"><a href="index.html">ゴルフポケットコーチ</a></p>
     <nav aria-label="ページの一覧">
     <ul>
       <li><a href="index.html">はじめに</a></li>
+      <li><a href="guide.html">かんたんな使い方</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
       <li><a href="move.html">機種を変えるとき</a></li>
       <li><a href="privacy.html">プライバシーポリシー</a></li>
+      <li><a href="terms.html">利用規約</a></li>
+      <li><a href="contact.html">問い合わせ</a></li>
     </ul>
     </nav>
   </div>
@@ -72,7 +78,7 @@
 <h1>AIコーチと情報の扱い</h1>
 <section>
   <div class="lead-box">
-    <p><strong>AIコーチを使うときに AI に送るのは、成績やスイングの数字と判定だけです。</strong></p>
+    <p><strong>AIコーチを使うときに AI に送るのは、成績やスイングの数字と判定などです（くわしくは下）。</strong></p>
     <p>お名前・ゴルフ場の名前・位置・写真・動画・顔・声は送りません。</p>
   </div>
   <p>このページでは、AIコーチのレポートを作るときの情報の流れと、外部に送る情報・送らない情報、中継サーバーに残る情報を、くわしくご説明します。</p>
@@ -126,6 +132,7 @@
 
 <section>
   <h2>情報が流れるとき</h2>
+  <p>アプリの版 1.5.0 から、1.5.0 にしてはじめて AIコーチに頼むときに、送る物の説明（このページの内容を短くまとめた物）が出ます。同意したときだけ送ります。設定の「AIコーチに送る物」から、いつでも同じ説明を見られ、同意を取り消すこともできます（取り消すと送らなくなり、電波が無いときの予約も消えます。もう送った物は戻りません）。</p>
   <p>中継サーバーに情報を送るのは、AIコーチのレポート（週間分析・半年ごとの特別分析・毎月のスイングのレポート）を作るときだけです。ふだんの記録の入力や閲覧では送りません（スイングの画面を開いたときに、機能の提供状況を中継サーバーに問い合わせることがありますが、記録や個人の情報は送りません）。</p>
   <ol>
     <li><strong>スマホから中継サーバーへ</strong>：レポートに使う数字と判定、端末の番号（下の説明）、正規のアプリかを確かめるための情報
@@ -133,8 +140,8 @@
         <li>iPhone：電子署名</li>
         <li>Android：Google が発行した確認の結果（完全性トークン）</li>
       </ul>
-      通信の仕組み上、通信元の IP アドレスも届きますが、回数の制限に使うだけで、中継サーバーには残しません。</li>
-    <li><strong>中継サーバーから AI へ</strong>：レポートに使う数字と判定だけ</li>
+      アプリの版 1.5.0 から、正規のアプリかを確かめる札を作れなかったときは、そのわけ（決まった6つの言葉のどれか1つ）とアプリの版（数字と点だけ）も送ります。人や端末を見分ける物ではありません。<br>通信の仕組み上、通信元の IP アドレスも届きますが、回数の制限に使うだけで、中継サーバーには残しません。</li>
+    <li><strong>中継サーバーから AI へ</strong>：レポートに使う数字と判定など（下の「送る情報」のとおり）</li>
     <li><strong>Apple・Google へ</strong>（上の認証のため）
       <ul>
         <li>iPhone（初回だけ）→ Apple：正規のアプリかを確かめるための情報（アプリの識別と認証用の鍵の情報）</li>
@@ -165,7 +172,7 @@
   <h2>中継サーバーに残る情報</h2>
   <p>中継サーバーには、使いすぎや不正な利用を防ぐため、次の物が残ります。<strong>送られた成績やスイングの数字は残しません。</strong></p>
   <ul>
-    <li><strong>端末の番号の要約</strong>：「端末の番号」は、アプリがはじめに作るランダムな文字列です。お名前・電話番号・スマホの製造番号とは関係ありません。「要約」は、それを元に戻せない形に変えた物です。</li>
+    <li><strong>端末の番号の要約</strong>（Android。iPhone は下の鍵の番号の要約で数えます）：「端末の番号」は、アプリがはじめに作るランダムな文字列です。お名前・電話番号・スマホの製造番号とは関係ありません。「要約」は、それを元に戻せない形に変えた物です。</li>
     <li><strong>回数</strong>：その端末から AIコーチ（3つのレポート）を依頼した回数です。</li>
     <li><strong>認証用の鍵の番号の要約と公開鍵</strong>（iPhone だけ）：正規のアプリかを確かめるための物で、秘密の情報ではありません。</li>
   </ul>
@@ -182,7 +189,7 @@
 
 <section>
   <p>正式な取り扱いは、<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
-  <p class="note" style="text-align:right">作成日：2026年11月23日</p>
+  <p class="note" style="text-align:right">作成日：2026年11月23日<br>更新日：2027年1月1日</p>
 </section>
 
 </main>
