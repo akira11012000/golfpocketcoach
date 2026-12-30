@@ -66,6 +66,8 @@ ul.sub li{margin:2px 0;}
   .media-box h2 { margin-top:0; }
   .media-box video { display:block; width:100%; max-width:100%; height:auto; background:#000; border-radius:8px; }
   .media-box p { margin:10px 0 0; }
+  .media-box .fs-btn { font-size:18px; font-weight:bold; color:#fff; background:#0E5C3F; border:0; border-radius:999px; padding:10px 22px; cursor:pointer; }
+  .media-box .fs-note { font-size:14px; color:#555; }
 }
 @media print { .screen-only { display:none !important; } }
 @media screen and (max-width: 640px) { .btn { white-space:normal; } .page { overflow-wrap:anywhere; } }
@@ -92,12 +94,33 @@ ul.sub li{margin:2px 0;}
 </header>
 <div class="media-box screen-only">
   <h2>動画で見る</h2>
-  <video controls preload="none" src="guide.mp4" playsinline></video>
+  <video id="gv" controls preload="metadata" src="guide.mp4#t=0.1"></video>
+  <p><button type="button" class="fs-btn" id="fsbtn">▶ 全画面で見る</button></p>
+  <p class="fs-note">スマホを横にしても横向きにならないときは、画面の向きのロックを外してください（iPhone は、コントロールセンターの「画面縦向きのロック」）。</p>
   <p><a href="guide.pdf">PDF で見る・印刷する</a></p>
+<script>
+(function(){
+  var v=document.getElementById('gv'), b=document.getElementById('fsbtn');
+  b.addEventListener('click',function(){
+    try{
+      if(v.requestFullscreen){
+        v.requestFullscreen().then(function(){
+          if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(function(){});}
+        }).catch(function(){});
+      }else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}
+      else if(v.webkitRequestFullscreen){v.webkitRequestFullscreen();}
+    }catch(e){}
+    v.play().catch(function(){});
+  });
+  document.addEventListener('fullscreenchange',function(){
+    if(!document.fullscreenElement&&screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock();}catch(e){}}
+  });
+})();
+</script>
 </div>
 
 <section class="page">
-  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">1 / 5</span></div>
+  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">1 / 6</span></div>
   <h1>はじめに・基本の考え方</h1>
   <h2>できること</h2>
   <ul>
@@ -114,7 +137,7 @@ ul.sub li{margin:2px 0;}
         <li><b>ボギーオン率</b>：パーより1打少ない打数でグリーンに乗せたホールの割合（パー4なら3打目まで）。</li>
         <li><b>パット数</b>：1ラウンドのパットの数（ラウンドの平均で見ます）。</li>
       </ul>
-      <p>ラウンドの結果は、平均スコアだけでなく、<b>3つの要素ごとに目標と実績</b>を比べます。「目標との差」は、目標まであと何打分かを、打数に直した目安で示します。どこで何打多く打っているかが分かるので、<b>目標までの道筋が具体的</b>になります。</p>
+      <p>ラウンドの結果は、平均スコアだけでなく、<b>3つの要素ごとに目標と実績</b>を比べます。「目標との差」は、目標まであと何打分かを、打数に直した目安で示します。目標に達しないとき、目標との差を3つの要素ごとに見られるので、<b>目標までの道筋が具体的</b>になります。</p>
     </div>
     <div class="shots"><div><div class="shot"><img src="p9_three.jpg" alt="ホームコースの成績"></div><div class="cap">ホームコースの成績（「分析・AI」）</div></div></div>
   </div>
@@ -135,10 +158,20 @@ ul.sub li{margin:2px 0;}
 </section>
 
 <section class="page">
-  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">2 / 5</span></div>
-  <h1>はじめの手順・スコアを入れる</h1>
+  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">2 / 6</span></div>
+  <h1>アプリの全体の形・はじめの手順</h1>
   <div class="row">
     <div class="txt">
+      <h2>アプリの全体の形</h2>
+      <p>画面の下に、5つのメニューがあります。</p>
+      <ul>
+        <li><b>ホーム</b>：すべてのコースのスコア分析</li>
+        <li><b>スコア</b>：スコアの入力と、ほかのアプリのスコアからの記録の取り込み</li>
+        <li><b>飛距離</b>：クラブごとの飛距離の測定と集計</li>
+        <li><b>分析・AI</b>：ホームコースのスコア分析と、AIコーチのアドバイス</li>
+        <li><b>スイング・AI</b>：スイング動画の取り込みと分析、AIコーチのアドバイス</li>
+        <li>右上の <b>⚙（歯車）</b>：設定を開きます。ユーザーごとのカスタマイズ設定・データの管理・使い方ガイド・プライバシーポリシー・お問い合わせなどがあります。</li>
+      </ul>
       <h2>はじめの手順</h2>
       <ol>
         <li>アプリを開くと、はじめての案内が出ます。</li>
@@ -146,8 +179,13 @@ ul.sub li{margin:2px 0;}
         <li>ラウンドの日は、ホームか、下の「スコア」の <span class="btn">ラウンドを始める</span> から始めます。日付・コース・同伴者・入力画面を選んで <span class="btn">スタート（1番へ）</span> を押します。</li>
       </ol>
     </div>
-    <div class="shots"><div><div class="shot"><img src="p1_home.jpg" alt="ホームの画面"></div><div class="cap">ホーム</div></div></div>
+    <div class="shots"><div><div class="shot"><img src="p1_home.jpg" alt="ホームの画面"></div><div class="cap">ホーム（下に5つのメニュー）</div></div></div>
   </div>
+</section>
+
+<section class="page">
+  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">3 / 6</span></div>
+  <h1>スコアを入れる・飛距離を測る</h1>
   <div class="row">
     <div class="txt">
       <h2>スコアの入れ方</h2>
@@ -156,7 +194,7 @@ ul.sub li{margin:2px 0;}
         <li>ティーショットのクラブと方向、OB・バンカー・ペナルティも押して入れます。</li>
         <li>入れ終わったら <span class="btn">次のホール →</span>。上の番号で、ほかのホールへも移れます。</li>
         <li>押すたびに保存されます。途中でアプリを閉じても、「スコア」の <span class="btn">続きから入力</span> で戻れます。</li>
-        <li>大きな文字とボタンの<b>シニア用</b>の画面もあります（設定 → 入力画面）。1.5.0 から、シニア用の数の入れ方も「＋−」になりました。今までの数字のボタンに戻したいときは、設定 → 入力画面 →「数の入れ方」で選べます。</li>
+        <li>大きな文字とボタンの<b>シニア用</b>の画面もあります（設定 → 入力画面）。1.5.0 から、シニア用も「＋−」で入れます（「数の入れ方」で数字のボタンにも戻せます）。</li>
       </ul>
       <div class="box">
         <b>声でも入れられます</b>（設定 → 入力画面 →「シニア用＋音声入力」）<br>
@@ -165,10 +203,25 @@ ul.sub li{margin:2px 0;}
     </div>
     <div class="shots"><div><div class="shot"><img src="p2_score_normal.jpg" alt="スコア入力の画面"></div><div class="cap">スコア入力（ふつう）</div></div><div><div class="shot"><img src="p6_senior.jpg" alt="シニア用のスコア入力の画面"></div><div class="cap">スコア入力（シニア用）</div></div></div>
   </div>
-  </section>
+    <div class="row">
+    <div class="txt">
+      <h2>飛距離を測る</h2>
+      <ol>
+        <li>スコア入力の画面の <span class="btn">飛距離を測る</span>、または下の「飛距離」→「飛距離を測る」を開きます。</li>
+        <li>使ったクラブを選び、打つ場所で <span class="btn">① 打った地点で押す</span> を押します。</li>
+        <li>打ったら、ボールの所まで歩いて <span class="btn">② ボールの地点で確定</span> を押し、<span class="btn">この記録を保存する</span> を押します。</li>
+          <li>① のあとスコアの入力へ戻っても、30分以内なら続けて測れます。</li>
+      </ol>
+      <ul>
+        <li>下の「飛距離」→「クラブ別の飛距離」で、クラブごとの平均を見られます。GPS を使わず、ヤードを手で入れることもできます。位置の情報は、スマホの中だけで使います。</li>
+      </ul>
+    </div>
+    <div class="shots"><div><div class="shot"><img src="p8_distance.jpg" alt="飛距離の画面"></div><div class="cap">飛距離（下の「飛距離」）</div></div></div>
+  </div>
+</section>
 
 <section class="page">
-  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">3 / 5</span></div>
+  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">4 / 6</span></div>
   <h1>AIコーチを使ってみましょう</h1>
   <div class="row">
     <div class="txt">
@@ -203,8 +256,19 @@ ul.sub li{margin:2px 0;}
 </section>
 
 <section class="page">
-  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">4 / 5</span></div>
-  <h1>ほかのアプリのスコアの取り込み・飛距離</h1>
+  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">5 / 6</span></div>
+  <h1>スイング分析・ほかのアプリのスコアの取り込み</h1>
+  <div class="row">
+    <div class="txt">
+      <h2>スイング分析</h2>
+      <p>下の「<b>スイング・AI</b>」では、スイングの<b>動画を取り込んで、スマホの中で分析</b>します。分析の結果をもとに、<b>AIコーチのアドバイス</b>も受けられます。</p>
+      <ul>
+        <li>動画はスマホの中で調べます。AIコーチには、数字と判定などを送ります（動画は送りません）。</li>
+        <li>使い方は、「スイング分析・AI」の画面のいちばん下の <span class="btn">便利な使い方</span> をご覧ください。</li>
+      </ul>
+    </div>
+    <div class="shots"><div><div class="shot"><img src="p13_swing.jpg" alt="スイング分析・AIの画面"></div><div class="cap">スイング分析・AI（下の「スイング・AI」）</div></div></div>
+  </div>
   <div class="row">
     <div class="txt">
       <h2>ほかのアプリのスコアを取り込む</h2>
@@ -227,35 +291,19 @@ ul.sub li{margin:2px 0;}
     </div>
     <div class="shots"><div><div class="shot"><img src="p5_import.jpg" alt="まとめて入れる画面"></div><div class="cap">まとめて入れる画面</div></div></div>
   </div>
-  <div class="row">
-    <div class="txt">
-      <h2>飛距離を測る</h2>
-      <ol>
-        <li>スコア入力の画面の <span class="btn">飛距離を測る</span>、または下の「飛距離」→「飛距離を測る」を開きます。</li>
-        <li>使ったクラブを選び、打つ場所で <span class="btn">① 打った地点で押す</span> を押します。</li>
-        <li>打ったら、ボールの所まで歩いて <span class="btn">② ボールの地点で確定</span> を押し、<span class="btn">この記録を保存する</span> を押します。</li>
-          <li>① のあとにスコアの入力へ戻っても、30分以内にもう一度開けば、① の地点から続けて測れます。</li>
-      </ol>
-      <ul>
-        <li>下の「飛距離」→「クラブ別の飛距離」で、クラブごとの平均を見られます。GPS を使わず、ヤードを手で入れることもできます。</li>
-        <li>位置の情報は、スマホの中だけで使います。</li>
-      </ul>
-    </div>
-    <div class="shots"><div><div class="shot"><img src="p8_distance.jpg" alt="飛距離の画面"></div><div class="cap">飛距離（下の「飛距離」）</div></div></div>
-  </div>
 </section>
 
 <section class="page">
-  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">5 / 5</span></div>
+  <div class="top"><span class="app">ゴルフポケットコーチ　かんたんな使い方</span><span class="no">6 / 6</span></div>
   <h1>記録を守る・困ったとき</h1>
   <div class="row">
     <div class="txt">
       <h2>記録を守る（バックアップ）</h2>
-      <p>記録は、お使いの<b>スマホの中だけ</b>に保存しています。<b>月に1回くらい</b>、バックアップのファイルを作り、<b>スマホの外にも保存しておくと安心</b>です。</p>
+      <p>記録は、お使いの<b>スマホの中だけ</b>に保存しています。<b>月に1回くらい</b>、バックアップのファイルを作り、<b>保存しておくと安心</b>です。</p>
       <ol>
         <li>設定 →「データの管理」を開きます。</li>
         <li>「記録を守る」の「① 手元のバックアップを作る」の <span class="btn">バックアップのファイルを作る</span> を押します。</li>
-        <li>保存先を選んで、スマホの外にも残る場所（ご自分へのメール・パソコンなど）に保存します。</li>
+        <li>保存先を選んで、保存します（ご自分へのメール・パソコンなど）。</li>
           <li>作ると、ファイルの大きさと「同伴者・ゴルフ友達のお名前と一言メモも入っています」が出ます。ファイルの扱いにご注意ください。</li>
       </ol>
       <h2>機種を変えたとき</h2>
