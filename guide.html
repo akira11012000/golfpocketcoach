@@ -96,13 +96,14 @@ ul.sub li{margin:2px 0;}
   <h2>動画で見る</h2>
   <video id="gv" controls preload="metadata" src="guide.mp4#t=0.1"></video>
   <p><button type="button" class="fs-btn" id="fsbtn">▶ 全画面で見る</button></p>
-  <p class="fs-note">スマホを横にしても横向きにならないときは、画面の向きのロックを外してください（iPhone は、コントロールセンターの「画面縦向きのロック」）。</p>
+  <p class="fs-note">スマホを横にしても横向きにならないときは、画面の向きのロックを外してください（iPhone は、コントロールセンターの「画面縦向きのロック」）。アプリの中から開いたページでは、横向きにならないことがあります。そのときは、ブラウザ（インターネットを見るアプリ）で開いてご覧ください（iPhone は、右下のコンパスの印を押すと開きます）。</p>
   <p><a href="guide.pdf">PDF で見る・印刷する</a></p>
 <script>
 (function(){
   var v=document.getElementById('gv'), b=document.getElementById('fsbtn');
   b.addEventListener('click',function(){
     try{
+      if(v.webkitEnterFullscreen&&/iP(hone|od)/.test(navigator.userAgent)){v.play().catch(function(){});v.webkitEnterFullscreen();return;}
       if(v.requestFullscreen){
         v.requestFullscreen().then(function(){
           if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(function(){});}
